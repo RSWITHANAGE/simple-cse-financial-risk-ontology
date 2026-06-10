@@ -1,0 +1,679 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.cse.lk/ontologies/simple#"
+     xml:base="http://www.cse.lk/ontologies/simple"
+     xmlns:cse="http://www.cse.lk/ontologies/simple#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.cse.lk/ontologies/simple">
+        <rdfs:comment>A simple CSE ontology modelled.
+            Three top-level disjoint classes: Stock, RiskFactor, Sector.</rdfs:comment>
+        <rdfs:label>Simple CSE Ontology</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#hasCountryOfOrigin -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#hasCountryOfOrigin">
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#Country"/>
+        <rdfs:label>hasCountryOfOrigin</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#hasRisk -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#hasRisk">
+        <owl:inverseOf rdf:resource="http://www.cse.lk/ontologies/simple#isRiskOf"/>
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#RiskFactor"/>
+        <rdfs:comment>Links a Stock to a RiskFactor it carries. Transitive.</rdfs:comment>
+        <rdfs:label>hasRisk</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#hasRiskLevel -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#hasRiskLevel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#RiskFactor"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#RiskLevel"/>
+        <rdfs:label>hasRiskLevel</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#hasSector -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#hasSector">
+        <owl:inverseOf rdf:resource="http://www.cse.lk/ontologies/simple#isSectorOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#Sector"/>
+        <rdfs:comment>
+            Links a Stock to its Sector. Functional.
+            Kept separate from hasRisk because Sector and RiskFactor are disjoint.
+        </rdfs:comment>
+        <rdfs:label>hasSector</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#isCorrelatedWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#isCorrelatedWith">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:label>isCorrelatedWith</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#isRiskOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#isRiskOf">
+        <rdfs:label>isRiskOf</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#isSectorOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#isSectorOf">
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Sector"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:label>isSectorOf</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#outranks -->
+
+    <owl:ObjectProperty rdf:about="http://www.cse.lk/ontologies/simple#outranks">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:range rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:label>outranks</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#hasPrice -->
+
+    <owl:DatatypeProperty rdf:about="http://www.cse.lk/ontologies/simple#hasPrice">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label>hasPrice</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#BankingSector -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#BankingSector">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Sector"/>
+        <owl:disjointWith rdf:resource="http://www.cse.lk/ontologies/simple#TelecomSector"/>
+        <rdfs:label>BankingSector</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#ComBankStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#ComBankStock">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#NamedStock"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#LiquidityRisk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasSector"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#BankingSector"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#CreditRisk"/>
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LiquidityRisk"/>
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Commercial Bank of Ceylon PLC.</rdfs:comment>
+        <rdfs:label>ComBankStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#Country -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#Country">
+        <rdfs:label>Country</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#CreditRisk -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#CreditRisk">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskFactor"/>
+        <rdfs:label>CreditRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#DialogStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#DialogStock">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#NamedStock"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasSector"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#TelecomSector"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#CreditRisk"/>
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LiquidityRisk"/>
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Dialog Axiata PLC.</rdfs:comment>
+        <rdfs:label>DialogStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#DiversifiedStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#DiversifiedStock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#Stock"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minCardinality>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>Stock with at least 2 distinct risk factors.</rdfs:comment>
+        <rdfs:label>DiversifiedStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#HNBStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#HNBStock">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#NamedStock"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#CreditRisk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasSector"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#BankingSector"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#CreditRisk"/>
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LiquidityRisk"/>
+                            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Hatton National Bank PLC.</rdfs:comment>
+        <rdfs:label>HNBStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#HighPriceStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#HighPriceStock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#Stock"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasPrice"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>Stock with last-traded price &gt;= 500 LKR.</rdfs:comment>
+        <rdfs:label>HighPriceStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#HighRisk -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#HighRisk">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskLevel"/>
+        <rdfs:label>HighRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#LiquidityRisk -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#LiquidityRisk">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskFactor"/>
+        <rdfs:label>LiquidityRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#LowRisk -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#LowRisk">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskLevel"/>
+        <rdfs:label>LowRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#MarketRisk -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#MarketRisk">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskFactor"/>
+        <rdfs:label>MarketRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#MediumRisk -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#MediumRisk">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskLevel"/>
+        <rdfs:label>MediumRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#NamedStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#NamedStock">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>A specific named company listed on the CSE.</rdfs:comment>
+        <rdfs:label>NamedStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#NonRiskyStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#NonRiskyStock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#Stock"/>
+                    <owl:Class>
+                        <owl:complementOf rdf:resource="http://www.cse.lk/ontologies/simple#RiskyStock"/>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <owl:disjointWith rdf:resource="http://www.cse.lk/ontologies/simple#RiskyStock"/>
+        <rdfs:comment>Complement class: Stock AND NOT RiskyStock.</rdfs:comment>
+        <rdfs:label>NonRiskyStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#RiskFactor -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#RiskFactor">
+        <owl:disjointWith rdf:resource="http://www.cse.lk/ontologies/simple#Sector"/>
+        <owl:disjointWith rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>A source of financial risk (market, liquidity, credit).</rdfs:comment>
+        <rdfs:label>RiskFactor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#RiskLevel -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#RiskLevel">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#HighRisk"/>
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LowRisk"/>
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#MediumRisk"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Value partition for risk severity.</rdfs:comment>
+        <rdfs:label>RiskLevel</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#RiskyStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#RiskyStock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#Stock"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                        <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>Defined: Stock AND hasRisk some MarketRisk.</rdfs:comment>
+        <rdfs:label>RiskyStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#SafeStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#SafeStock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#Stock"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasRisk"/>
+                        <owl:allValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#CreditRisk"/>
+                                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LiquidityRisk"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:allValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>
+            Defined: Stock AND hasRisk only (LiquidityRisk or CreditRisk).
+            No MarketRisk allowed.
+        </rdfs:comment>
+        <rdfs:label>SafeStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#Sector -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#Sector">
+        <owl:disjointWith rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>A CSE market sector (Banking, Telecom).</rdfs:comment>
+        <rdfs:label>Sector</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#SriLankanStock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#SriLankanStock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#Stock"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasCountryOfOrigin"/>
+                        <owl:hasValue rdf:resource="http://www.cse.lk/ontologies/simple#SriLanka"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Stock"/>
+        <rdfs:comment>Stock whose country of origin is the individual SriLanka.</rdfs:comment>
+        <rdfs:label>SriLankanStock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#Stock -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#Stock">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.cse.lk/ontologies/simple#hasSector"/>
+                <owl:someValuesFrom rdf:resource="http://www.cse.lk/ontologies/simple#Sector"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>An equity share listed on the CSE.</rdfs:comment>
+        <rdfs:label>Stock</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#TelecomSector -->
+
+    <owl:Class rdf:about="http://www.cse.lk/ontologies/simple#TelecomSector">
+        <rdfs:subClassOf rdf:resource="http://www.cse.lk/ontologies/simple#Sector"/>
+        <rdfs:label>TelecomSector</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#ExampleComBank -->
+
+    <owl:NamedIndividual rdf:about="http://www.cse.lk/ontologies/simple#ExampleComBank">
+        <rdf:type rdf:resource="http://www.cse.lk/ontologies/simple#ComBankStock"/>
+        <hasCountryOfOrigin rdf:resource="http://www.cse.lk/ontologies/simple#SriLanka"/>
+        <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">98.50</hasPrice>
+        <rdfs:label>ExampleComBank</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#ExampleComBankV -->
+
+    <owl:NamedIndividual rdf:about="http://www.cse.lk/ontologies/simple#ExampleComBankV">
+        <rdf:type rdf:resource="http://www.cse.lk/ontologies/simple#ComBankStock"/>
+        <hasCountryOfOrigin rdf:resource="http://www.cse.lk/ontologies/simple#SriLanka"/>
+        <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.00</hasPrice>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#ExampleDialog -->
+
+    <owl:NamedIndividual rdf:about="http://www.cse.lk/ontologies/simple#ExampleDialog">
+        <rdf:type rdf:resource="http://www.cse.lk/ontologies/simple#DialogStock"/>
+        <hasCountryOfOrigin rdf:resource="http://www.cse.lk/ontologies/simple#SriLanka"/>
+        <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.40</hasPrice>
+        <rdfs:label>ExampleDialog</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#ExampleHNB -->
+
+    <owl:NamedIndividual rdf:about="http://www.cse.lk/ontologies/simple#ExampleHNB">
+        <rdf:type rdf:resource="http://www.cse.lk/ontologies/simple#HNBStock"/>
+        <hasCountryOfOrigin rdf:resource="http://www.cse.lk/ontologies/simple#SriLanka"/>
+        <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">680.00</hasPrice>
+        <rdfs:label>ExampleHNB</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.cse.lk/ontologies/simple#SriLanka -->
+
+    <owl:NamedIndividual rdf:about="http://www.cse.lk/ontologies/simple#SriLanka">
+        <rdf:type rdf:resource="http://www.cse.lk/ontologies/simple#Country"/>
+        <rdfs:label>SriLanka</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ComBankStock"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#DialogStock"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#HNBStock"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#CreditRisk"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LiquidityRisk"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#MarketRisk"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#HighRisk"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#LowRisk"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#MediumRisk"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleComBank"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleComBankV"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleDialog"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleHNB"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleComBank"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleDialog"/>
+            <rdf:Description rdf:about="http://www.cse.lk/ontologies/simple#ExampleHNB"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
